@@ -136,6 +136,13 @@ function M.core()
 	-- Inserting new lines
 	vim.keymap.set("n", "<Leader>o", "jO<Esc>k", { silent = true, noremap = true, desc = "Insert line: below" })
 	vim.keymap.set("n", "<Leader>O", "ko<Esc>j", { silent = true, noremap = true, desc = "Insert line: above" })
+
+	vim.keymap.set(
+		{ "n", "x" },
+		"<Leader>yr",
+		":YankRelFilepath<CR>",
+		{ silent = true, noremap = true, desc = "Yank: relative filepath" }
+	)
 end
 
 ---@param bufnr integer
