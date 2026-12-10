@@ -10,7 +10,7 @@ local function enable_if_available(name, bin)
 end
 
 enable_if_available("pyright", "pyright-langserver")
-enable_if_available("tsgo", "tsgo")
+enable_if_available("tsc", "tsc")
 enable_if_available("oxlint", "oxlint")
 enable_if_available("lua_ls", "lua-language-server")
 enable_if_available("marksman", "marksman")
@@ -21,7 +21,7 @@ enable_if_available("yamlls", "yaml-language-server")
 enable_if_available("emmet_language_server", "emmet-language-server")
 enable_if_available("texlab", "texlab")
 
-vim.lsp.config("tsgo", {
+vim.lsp.config("tsc", {
 	settings = {
 		typescript = {
 			format = {
