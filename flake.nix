@@ -1,18 +1,26 @@
 {
   inputs = {
     flake-utils.url = "github:numtide/flake-utils";
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
-    telescope-words.url =
-      "github:archie-judd/telescope-words.nvim?ref=development";
+    telescope-words.url = "github:archie-judd/telescope-words.nvim?ref=development";
     blink-cmp-words.url = "github:archie-judd/blink-cmp-words?ref=development";
   };
 
-  outputs = { flake-utils, nixpkgs, nixpkgs-unstable, telescope-words
-    , blink-cmp-words, ... }:
-    flake-utils.lib.eachDefaultSystem (system:
+  outputs =
+    {
+      flake-utils,
+      nixpkgs,
+      nixpkgs-unstable,
+      telescope-words,
+      blink-cmp-words,
+      ...
+    }:
+    flake-utils.lib.eachDefaultSystem (
+      system:
       let
-        allowUnfreePredicate = pkg:
+        allowUnfreePredicate =
+          pkg:
           builtins.elem (nixpkgs.lib.getName pkg) [
             "neotest-vitest"
             "eyeliner.nvim"
@@ -21,12 +29,16 @@
         pkgs = import nixpkgs {
           system = system;
           overlays = overlays;
-          config = { allowUnfreePredicate = allowUnfreePredicate; };
+          config = {
+            allowUnfreePredicate = allowUnfreePredicate;
+          };
         };
         pkgs-unstable = import nixpkgs-unstable {
           system = system;
           overlays = overlays;
-          config = { allowUnfreePredicate = allowUnfreePredicate; };
+          config = {
+            allowUnfreePredicate = allowUnfreePredicate;
+          };
         };
 
         neovim = pkgs.callPackage ./neovim.nix {
@@ -60,11 +72,13 @@
           runtimeInputs = [ nvim ];
         };
 
-      in {
+      in
+      {
         packages = {
           default = nvim;
           nvim-minimal = nvim-minimal;
           nvim-rtp = nvim-rtp;
         };
-      });
+      }
+    );
 }

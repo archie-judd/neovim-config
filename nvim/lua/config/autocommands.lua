@@ -191,7 +191,7 @@ function M.conform()
 		callback = function(ev)
 			local conform_opts = { bufnr = ev.buf, lsp_format = "fallback", timeout_ms = 2000 }
 
-			local client = vim.lsp.get_clients({ name = "tsgo", bufnr = ev.buf })[1]
+			local client = vim.lsp.get_clients({ name = "tsc", bufnr = ev.buf })[1]
 			if client then
 				local params = {
 					textDocument = vim.lsp.util.make_text_document_params(ev.buf),
