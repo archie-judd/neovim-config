@@ -24,6 +24,7 @@
           builtins.elem (nixpkgs.lib.getName pkg) [
             "neotest-vitest"
             "eyeliner.nvim"
+            "copilot-language-server"
           ];
         overlays = import ./overlays.nix { };
         pkgs = import nixpkgs {
